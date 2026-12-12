@@ -1,0 +1,7 @@
+__pycache__/
+*.gguf
+*.log
+demo.jsonl
+llama-b6500/
+trained/
+.ipynb_checkpoints/

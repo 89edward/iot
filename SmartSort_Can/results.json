@@ -1,0 +1,31 @@
+{
+  "classes": [
+    "can",
+    "paper",
+    "pet"
+  ],
+  "counts": {
+    "train": 2315,
+    "val": 108,
+    "test": 78
+  },
+  "best_epoch": 3,
+  "confusion_matrix": [
+    [
+      26,
+      0,
+      0
+    ],
+    [
+      0,
+      23,
+      3
+    ],
+    [
+      1,
+      2,
+      23
+    ]
+  ],
+  "accuracy": 0.9230769230769231
+}
