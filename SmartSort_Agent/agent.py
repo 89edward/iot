@@ -196,7 +196,7 @@ class Turn:
             try: self.board.command("ALERT bin_full "+args['bin'])
             except Exception: pass
             self.log("bin_full",{"bin":args['bin']})
-            print(f"※ {args['bin']} 종이백이 90% 이상 차서 배출하지 않았어요. 비운 뒤 다시 시도하세요.")
+            print(f"※ {args['bin']} 수거함이 90% 이상 차서 배출하지 않았어요. 비운 뒤 다시 시도하세요.")
             ack=["REJECTED"]      # Qwen은 FULL을 학습하지 않음 -> 학습한 거부 형식으로 전달
         return {"command_id":token,"status":"done" if ack==["DONE"] else "fault","detail":ack}
 

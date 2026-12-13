@@ -1,9 +1,9 @@
-// SmartSort TowerController v3 — 계획서 센서 구성
+// SmartSort TowerController v3 — 실물 센서 구성
 //   적외선 = 투입 감지, 초음파 3개 = 통별 채움량, PIR = 사람 접근, 서보 2 = 슈트·게이트, LCD + RGB LED = 결과 표시
 // 프로토콜(팀 v1과 같은 방식): "<요청ID> <명령>" -> "<요청ID> <응답>"
 //   READ              -> PRESENT | EMPTY                (적외선, 5번 읽어 3번 이상 감지면 PRESENT)
 //   BINS              -> BINS <can%> <paper%> <pet%>    (초음파 3개, 측정 실패 -1)
-//   DROP can|paper|pet-> DONE | FULL | REJECTED         (보정 전·물체 없음 = REJECTED, 해당 통 90%↑ = FULL)
+//   DROP can|paper|pet-> DONE | FULL | SENSOR_FAULT | REJECTED         (보정 전·물체 없음 = REJECTED, 해당 통 90%↑ = FULL)
 //   DROP manual       -> DONE | REJECTED                (애매한 물건 -> 4번 '확인함' 통, 사람이 분류. 초음파 없음)
 //   DROP <통> cam     -> 적외선 재확인 생략 (젯슨 카메라가 물건을 확인한 경우)
 //   ALERT <reason> [bin] -> DONE                        (상태 LED 빨강 깜빡, bin_full이면 그 통 LED 깜빡)
@@ -17,7 +17,7 @@
 #include <LiquidCrystal_I2C.h>
 #include <Adafruit_NeoPixel.h>
 
-const bool CALIBRATED = true;           // CalibrateServo로 각도 측정 후 true
+const bool CALIBRATED = true;           // ServoCalib로 각도 측정 후 true
 const byte CHUTE_PIN=9, GATE_PIN=10, IR_PIN=8, PIR_PIN=2, LED_PIN=3;
 const byte TRIG[3]={4,6,11}, ECHO[3]={5,7,12};   // can, paper, pet
 const byte GAS_PIN=A0;
@@ -26,8 +26,8 @@ const byte GATE_CLOSED=20, GATE_OPEN=170;
 const int GATE_OPEN_MS=1500;           // 게이트 열려 있는 시간 (물건이 다 떨어지도록)
 const int CHUTE_SETTLE_MS=700;         // 미끄럼틀이 도착한 뒤 게이트 열기 전 기다리는 시간
 const bool GATE_HOLD=false;            // false: 평소 서보 둘 다 쉼(전류·잡음 줄임). 물건 무게에 게이트가 밀려 열리면 true
-const float EMPTY_CM[3]={30.5, 29.6, 29.7};   // 캔, 종이, 페트: 센서 → 빈 종이백 바닥 (2026-12-12 실측)
-const float FULL_CM[3] ={ 7.1,  8.4, 13.0};   // 캔, 종이, 페트: 센서 → 종이백 입구 (실측)
+const float EMPTY_CM[3]={30.5, 29.6, 29.7};   // 캔, 종이, 페트: 센서 → 빈 수거함 바닥 (2026-12-12 실측)
+const float FULL_CM[3] ={ 7.1,  8.4, 13.0};   // 캔, 종이, 페트: 센서 → 수거함 입구 (실측)
 const int FULL_PCT=90;
 const byte BRIGHT=15, PER=8;            // 외부 전원 없이 USB로 쓸 때 15 (어댑터 있으면 40)
 

@@ -4,6 +4,10 @@ Jetson Orin Nano에서 Qwen이 한국어 요청과 MobileNetV3-Small의 분류 �
 
 [실물 시연 영상 MP4](docs/SmartSort_Demo.mp4) · 캔 배출, 보류함 전환, 각도 조정 중 경로 이탈. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
 
+[3D 출력물과 조립 변경 사항](SmartSort_STL/README.md) · [최초 설계 8개](SmartSort_STL/original) · [수정 부품 3개](SmartSort_STL/modified)
+
+[3D 출력물과 조립 변경 사항](SmartSort_STL/README.md) · [최초 설계 8개](SmartSort_STL/original) · [수정 부품 3개](SmartSort_STL/modified)
+
 ## 시스템 구성
 
 ![투입 감지와 품목 분류에서 서보 제어까지](docs/system.png)
@@ -159,5 +163,16 @@ bash tools/bench_trt.sh
 
 ## 8. 팀원 역할
 
-- 김은수 — 대화 400건 검수, Qwen 학습·평가, 3D 프린팅 설계, GitHub·발표자료·보고서 정리
-- 이수아·박하윤 공동 — 조립·배선, 센서 보정, Arduino 펌웨어, Jetson 연동, 사진 수집·재학습, 실물 시험
+- 김은수 — 대화 400건 검수, Qwen 학습·평가, 3D 초기 설계, GitHub·발표자료·보고서 정리
+- 이수아 — Arduino 펌웨어, Jetson 연동, Qwen 오류 보완, USB 전원 문제 해결, 재학습 검증과 실물 시험 결과 정리
+- 박하윤 — 3D 출력물 검토·수정, 서보와 혼의 고정 위치 설계, 회전판 재설계, 사진 촬영
+
+이수아와 박하윤은 조립·배선, 센서 보정, MobileNetV3 재학습과 실물 시험을 함께 진행했다.
+
+## 9. 제작과 검증
+
+- 출력할 때는 원본 8개 중 gatehead, yaw, rotor를 [수정본 3개](SmartSort_STL/README.md)로 교체한다. 슈트는 기존 파일을 사용하고 채움 밀도와 무게추로 균형을 잡았다. 서보 장착 후 현장 수거함 위치를 기준으로 각도를 점검한다.
+- 부가세 포함 부품비 16,610원과 배송비 2,700원의 합계는 19,310원이다. MQ-135는 구매했으나 설치하지 않았다.
+- ChatGPT로 대화 데이터와 문서를 정리하고 센서 오류와 만수 처리를 검토했다. 대화 400건을 검수하고 제어·로그 모의 시험 18건을 실행했다.
+- Claude는 펌웨어·에이전트 작성, 하드웨어 문제 해결, Colab 재학습 노트북 작성과 시험 결과 정리를 도왔다. 팀 장치에서 실행을 확인했다. 학습 사진이 섞인 117장 결과 95.7%는 제외했다. 새 사진 47장 중 42장을 맞혀 **89.4%**를 기록했다. 이는 사진 분류 정확도다.
+- Claude로 STL 치수를 검토하고 수정 파일을 만들었다. yaw 소켓 받침판을 제거한 뒤 서보 장착을 확인했다. 회전판 구멍을 인두로 넓혀도 간섭이 남아 실측 후 중앙 구멍을 지름 20 mm로 다시 설계했다.

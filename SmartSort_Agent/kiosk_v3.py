@@ -1,7 +1,7 @@
 # SmartSort 무인 모드 — PIR(사람 접근) · 적외선(투입) · 초음파(채움량) · LCD를 모두 사용
 #   /usr/bin/python3 kiosk_v3.py --port /dev/ttyACM0
 # 흐름: 사람이 다가오면(PIR) LCD 켜고 안내 -> 깔때기에 물건이 들어오면(적외선) Qwen 에이전트 실행
-#       -> 배출 후 종이백 채움량(BINS)을 LCD에 표시 -> 아무도 없으면 잠시 뒤 LCD 끔
+#       -> 배출 후 수거함 채움량(BINS)을 LCD에 표시 -> 아무도 없으면 잠시 뒤 LCD 끔
 # 서버(./start_llm.sh)가 켜져 있어야 합니다.  Ctrl+C = 종료
 import argparse, time
 from types import SimpleNamespace
