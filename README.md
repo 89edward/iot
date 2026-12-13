@@ -2,7 +2,7 @@
 
 Jetson Orin Nano에서 Qwen이 한국어 요청과 MobileNetV3-Small의 분류 점수를 읽고 Arduino의 미끄럼틀과 게이트를 제어한다.
 
-**시연 영상** 링크 준비 중. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
+[실물 시연 영상 MP4](docs/SmartSort_Demo.mp4) · 캔 배출, 보류함 전환, 각도 조정 중 경로 이탈. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
 
 ## 시스템 구성
 
@@ -157,7 +157,7 @@ bash tools/bench_trt.sh
 
 각 로그의 Latency와 GPU Compute Time을 확인한다. 전력 모드와 클럭, 입력 크기와 배치를 고정하고 엔진별 실제 계층 정밀도와 별도 정확도를 확인한다. 지원하지 않는 옵션이나 장치에서는 결과를 추정하지 않는다. 엔진 실행 시간은 카메라와 서보를 포함한 전체 시간과 구분한다.
 
-## 8. 확인된 역할
+## 8. 팀원 역할
 
-- 김은수는 대화 400건 검수, Qwen 미세조정·평가와 저장소 정리를 맡았다.
-- 이수아는 하드웨어 조립·배선, 센서 보정, Arduino와 Jetson 연동, 사진 수집·재학습 및 실물 시험을 맡았다.
+- 김은수 — 대화 400건 검수, Qwen 학습·평가, 3D 프린팅 설계, GitHub·발표자료·보고서 정리
+- 이수아·박하윤 공동 — 조립·배선, 센서 보정, Arduino 펌웨어, Jetson 연동, 사진 수집·재학습, 실물 시험
