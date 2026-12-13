@@ -7,7 +7,7 @@ def response(name,args,n):
     return {"role":"assistant","content":"","tool_calls":[{"type":"function","id":"call"+str(n),
             "function":{"name":name,"arguments":json.dumps(args)}}]}
 def check():
-    opts=argparse.Namespace(port=None,camera=0,allow_dispense=True,mock_present=True)
+    opts=argparse.Namespace(port=None,camera=0,allow_dispense=True,mock_present=True,no_empty_check=True)
     turn=Turn(opts,None)
     replies=[response("read_intake",{},1),response("classify_item",{},2),
              response("dispense_item",{"bin":"can","frame_id":"f1"},3),

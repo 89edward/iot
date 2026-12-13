@@ -1,0 +1,16 @@
+digraph S {
+graph [rankdir=LR, dpi=210, nodesep=.13,ranksep=.26,margin=0]
+node [fontname="Noto Sans CJK KR",fontsize=13,shape=box,style="rounded,filled",fillcolor="#eef5fa",color="#96b5c9",fontcolor="#183750"]
+edge [color="#427696",arrowsize=.65]
+cam [label="C270 카메라"]
+net [label="MobileNetV3\n품목별 점수"]
+ir [label="적외선 D8"]
+ec [label="빈 상태 판단"]
+req [label="한국어 요청"]
+q [label="Jetson Qwen\n함수 선택",fillcolor="#1d496e",fontcolor=white]
+gate [label="Python\n배출 권한 검사"]
+bins [label="초음파 3개"]
+uno [label="Arduino\n채움량 검사"]
+out [label="서보 2개\nLCD 안내"]
+cam->net->q;cam->ec;ir->ec->q;req->q; q->gate->uno->out;bins->uno
+}

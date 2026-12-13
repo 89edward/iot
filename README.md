@@ -1,52 +1,54 @@
-# SmartSort 스마트 분리수거함
+# SmartSort | 5조 스마트 분리수거함
 
-Jetson Orin Nano에서 Qwen2.5-0.5B-Instruct가 한국어 요청을 읽고, 초음파 감지와 MobileNetV3-Small의 캔·종이·페트병 분류 결과를 바탕으로 Arduino에 배출 또는 LED 명령을 보낸다.
+Jetson Orin Nano에서 Qwen이 한국어 요청과 MobileNetV3-Small의 분류 점수를 읽고 Arduino의 미끄럼틀과 게이트를 제어한다.
 
-## 구성과 배선
+**시연 영상** 링크 준비 중. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
 
-| 경로 | 내용 |
+## 시스템 구성
+
+![투입 감지와 품목 분류에서 서보 제어까지](docs/system.png)
+
+| 연결 | 기능 |
 |---|---|
-| SmartSort_Agent | agent.py, 도구 정의 contract.py, 모의 시험, Arduino 스케치 2개 |
-| SmartSort_Can | OpenCV 분류기, ONNX, 원본 가중치와 변환 코드, 사진 평가 결과 |
-| colab | [Qwen 학습 및 GGUF 변환 노트북](colab/SmartSort_Qwen320.ipynb) |
-| dataset | 검수표, 학습 320대화, 시험 80대화, 시스템 프롬프트와 함수 정의, 초기 비교용 57대화 |
-| results | 기본·튜닝 모델의 턴별 생성 기록 및 [채점 결과](results/metrics.json) |
+| C270, Uno R3 | Jetson USB. JetPack 버전은 실기 확인 필요 |
+| 적외선 D8, PIR D2 | 투입 확인과 사람 접근 감지 |
+| 초음파 TRIG/ECHO | 캔 D4/5, 종이 D6/7, 페트 D11/12 |
+| SG90 미끄럼틀 D9 | 사진 왼쪽부터 보류함 170°, 페트 140°, 종이 80°, 캔 40° |
+| SG90 게이트 D10 | 닫힘 20°, 열림 170°, 1.5초 유지 |
+| LCD A4/A5, LED D3 | 1602 I2C 0x27 상태 표시. LED 스틱은 선택 장치 |
 
-| 장치 | 연결 |
-|---|---|
-| Logitech C270, Arduino Uno R3 | 각각 Jetson USB |
-| HC-SR04 | Uno TRIG D6, ECHO D7, 5V, GND |
-| 미끄럼틀, 게이트 | 각각 D9, D10 신호선. 서보에 맞는 외부 5V 전원과 Uno 공통 접지 |
-| 알림 LED | Uno 내장 LED |
+Qwen의 도구는 투입 상태를 읽는 `read_intake`, 영상을 분류하는 `classify_item`, 배출을 요청하는 `dispense_item`, 확인이 필요한 상황을 알리는 `notify_user`다. 일반 질문은 센서를 조회하지 않는다. 세 품목의 수거함만 채움량을 측정한다. 4번 보류함은 재촬영 후에도 불확실한 물체를 사람이 확인하는 곳이다.
 
-데이터 검수와 Qwen 학습은 reviewer-01이 담당했다. 팀의 다른 두 구성원은 Jetson 통합을 진행 중이다. 최종 장비의 JetPack 버전과 보정값, 시연 영상 링크는 실물 검증 후 기록한다.
+## 파일 구성
 
-## 1. Jetson 환경 준비
+- SmartSort_Agent에는 Jetson 에이전트, 무인 모드, 센서 판정과 모의 시험이 있다.
+- SmartSort_Can/sort.onnx는 배포용 모델이다. 이전 모델의 PTH와 평가 자료는 baseline에 분리했다.
+- arduino/TowerController_v3가 실물 제어용이며 HardwareTest, ServoCalib는 보정용이다.
+- colab에는 두 모델의 노트북, dataset에는 검수표와 학습·시험 JSONL, results에는 Qwen의 턴별 출력과 채점기가 있다.
+- tools의 선택적 카메라 웹 화면은 인증 없이 네트워크에 공개되므로 격리된 환경에서만 사용한다. trials.csv는 팀의 선택적 시험 양식이다.
 
-설치와 모델 다운로드에는 인터넷이 필요하다. 아래 명령은 홈 폴더에서 새로 복제하는 경우다. 기존 폴더가 있으면 다른 경로에 복제하고 아래 경로도 맞춘다.
+## 전문가 모델과 재현 범위
+
+[깔때기 재학습 노트북](colab/SmartSort_Retrain_Funnel.ipynb)에서 가중치를 불러와 학습하고 마지막 ONNX 내보내기 셀을 실행한다. 추론만 할 때는 저장소의 모델을 그대로 쓴다. 원본 학습 사진 및 새 PTH는 미포함이다. [실험 기록](colab/retrain_results.json)의 117장에는 학습과 중복된 사진이 있어 전체 정확도는 채택하지 않았다.
+
+이 버전은 팀원 교체본을 바탕으로 경로, 만수 알림, 측정 실패 처리와 반복 투입 방지를 보완한 통합 시험본이다. 아래 실물 시험 요약은 수정 전 팀 장치에서 얻었다. 이 커밋의 실기 재시험은 아직 남아 있다.
+
+<a id="start"></a>
+## 1. 설치와 파일 확인
+
+새 환경에서는 홈 폴더에서 `git clone https://github.com/89edward/iot.git`으로 받는다. 예시 경로는 ~/iot다. 기존 장비 폴더는 먼저 백업한다. 팀원 기록의 홈 경로 대신 이 묶음의 SmartSort_Can에서 모델과 empty_ref를 읽는다. 기존 smartsort400 GGUF 서버가 127.0.0.1:8080에 있으면 2~3절을 생략한다. GGUF와 팀의 Docker 스크립트는 별도다.
 
 ```bash
-cd ~
 sudo apt update
 sudo apt install -y git cmake build-essential curl python3-opencv python3-numpy python3-serial
-git clone https://github.com/89edward/iot.git
 cd ~/iot
-cat /etc/nv_tegra_release
 python3 SmartSort_Agent/check_agent.py
+python3 SmartSort_Agent/check_v3.py
+python3 SmartSort_Agent/check_intake.py
 python3 SmartSort_Can/predict.py --camera 0
 ```
 
-모의 검사는 모델과 카메라 응답을 대체하며 마지막에 “모의 오케스트레이터 및 인자 검사 통과”를 출력한다. 카메라 시험은 실제 한 프레임을 읽는다. 분류기는 224×224 RGB 이미지를 정규화하고 can, paper, pet 순으로 점수를 반환한다. Jetson은 저장소의 sort.onnx를 바로 읽는다.
-
-원본 가중치로 ONNX를 다시 만들 때만 별도 PC 환경에서 다음을 실행한다.
-
-```bash
-python -m pip install torch==2.6.0 torchvision==0.21.0 onnx
-python SmartSort_Can/export_onnx.py
-```
-
-캔 학습 데이터 보강 출처는 [Drinking Waste Classification](https://www.kaggle.com/datasets/arkadiyhacks/drinking-waste-classification)이다. OpenCV DNN에서 보강 모델은 기존 사진 71/78장, 추가 사진 81/90장을 맞혔다. 세부 혼동행렬은 [evaluation.json](SmartSort_Can/evaluation.json), 별도 PyTorch 평가 결과는 [results.json](SmartSort_Can/results.json)에 있다.
-
+계약 파일은 팀 요청대로 유지했다. read_intake 설명에 남은 초음파 거리는 과거 학습용이며 실물에서는 적외선과 영상으로 감지하고 거리는 null이다.
 ## 2. Qwen 파인튜닝과 모델 전송
 
 [Colab에서 열기](https://colab.research.google.com/github/89edward/iot/blob/main/colab/SmartSort_Qwen320.ipynb) 후 GPU 런타임에서 위에서부터 실행한다. 직접 내려받은 ipynb를 Colab에 업로드해도 된다. 노트북에는 검수표와 데이터 사본이 들어 있다. dataset 폴더만 수정해도 내장 사본은 자동으로 갱신되지 않는다.
@@ -83,16 +85,29 @@ cmake --build llama-b6500/build --target llama-server -j 2
 cd ~/iot/SmartSort_Agent
 curl http://127.0.0.1:8080/health
 python3 agent.py "어떤 품목을 지원해?"
-python3 agent.py "분류해서 맞는 통에 넣어줘." --mock-present --allow-dispense
+python3 agent.py "분류해서 맞는 통에 넣어줘." --mock-present --no-empty-check --allow-dispense
 ```
 
-## 4. Arduino 보정과 업로드
+## 4. 장치와 보정
 
-Arduino IDE에서 Arduino Uno와 실제 연결 포트를 선택하고 라이브러리 관리자에서 Servo를 설치한다. 시리얼 모니터는 115200 baud와 새 줄로 설정한다. 펌웨어 업로드 전에 보드에 사용하던 스케치를 백업한다.
+Arduino Uno에 Servo, LiquidCrystal I2C, Adafruit NeoPixel을 설치한다. D8 적외선, D2 PIR, D3 LED, A4/A5 LCD, D9 슈트, D10 게이트, 캔 D4/5·종이 D6/7·페트 D11/12 초음파를 확인한다. 전원 연결 시 움직일 수 있다. 팀 장치용 arduino/TowerController_v3는 CALIBRATED=true이며 슈트 40/80/140/170°, 게이트 20/170°다. 다른 기구라면 먼저 false로 바꾸고 HardwareTest로 보정한다. 115200 baud, 새 줄로 t01 READ, t02 BINS, t03 STATUS를 시험하고 모니터를 닫는다. -1이면 배선부터 점검한다.
 
-1. TowerController/TowerController.ino를 기본 CALIBRATED=false로 올린다. 빈 상태와 투입 상태에서 각각 `t01 READ`, `t02 READ`를 입력해 거리를 측정한다. `t03 ALERT`로 LED를 확인한다.
-2. 혼과 링크를 분리한 상태에서 CalibrateServo/CalibrateServo.ino를 올린다. `chute 90`, `gate 90`으로 한 축씩 중립을 확인한다. 전원을 끈 뒤 기구를 장착하고 걸림이 없는 범위에서 각도를 보정한다.
-3. TowerController에 CAN_ANGLE, PAPER_ANGLE, PET_ANGLE, GATE_CLOSED, GATE_OPEN, PRESENT_CM 실측값을 넣고 CALIBRATED=true로 변경해 다시 업로드한다. 시리얼 모니터를 닫는다.
+카메라를 고정하고 깔때기를 비운다. 아래 캡처는 기존 기준 사진을 교체한다. 점수 0.15 미만은 빈 상태, 1.5 이상은 물체, 중간은 적외선을 따른다. 사진이나 카메라 오류는 배출을 막는다.
+
+```bash
+cd ~/iot/SmartSort_Agent
+python3 empty_check.py --capture 10
+python3 empty_check.py
+```
+
+Ctrl+C로 끝낸다. 무인 모드는 다른 제어 프로그램을 종료한 뒤 아래 명령 중 하나만 실행한다. 먼저 조회 모드로 시험한다. 재동작에는 적외선과 영상 모두 빈 상태가 필요하다. PIR 연속 3회로 깨우고 30초 후 대기한다.
+
+```bash
+python3 kiosk_v3.py --no-dispense --port /dev/ttyACM0
+python3 kiosk_v3.py --port /dev/ttyACM0
+```
+
+팀원 코드에서 중복 FULL 분기와 측정 실패 시 배출을 수정했다. FULL은 drop_ack에 남고 Qwen에는 REJECTED로 전달된다. -1이면 SENSOR_FAULT로 거부한다. 보류함은 두 번 분류 후 최종 점수가 불확실하고 배출이 허용된 경우만 사용한다. 이 변경은 실물에서 다시 시험해야 한다.
 
 ## 5. 통합 검증
 
@@ -110,7 +125,7 @@ tail -n 30 demo.jsonl
 | 물체 없음 | read_intake에서 EMPTY 확인 후 배출 보류 |
 | 조회 요청 | read_intake, classify_item 후 품목 보고. 조회할 때는 배출 허용 옵션을 빼야 한다. |
 | 배출 요청 | 최신 frame_id와 품목이 일치하고 최고 점수 0.80 이상, 1·2위 차이 0.20 이상일 때 dispense_item을 허용한다. |
-| 재촬영 후에도 불확실 | notify_user로 LED 알림 후 보류 |
+| 재촬영 후에도 불확실 | 배출 허용 시 notify_user(uncertain)로 보류함 이동, 조회 시 알림만 표시 |
 | 응답 유실 | unknown을 보고하고 재투하를 보류한다. |
 
 demo.jsonl에서 동일 session의 요청, 도구 응답, Qwen 호출과 최종 답변을 대조한다. DONE은 서보 동작 주기 완료를 뜻한다. 실제 낙하는 영상으로 확인한다. `tegrastats --interval 1000 | tee performance.log`로 메모리와 전력을 기록한다. TensorRT 정밀도별 지연시간과 실물 성공률은 아직 측정 전이다.
@@ -126,3 +141,23 @@ demo.jsonl에서 동일 session의 요청, 도구 응답, Qwen 호출과 최종 
 | 빈 문자열이 아닌 응답 | 274/274 | 274/274 |
 
 각 단계에 정답 이력을 제공했다. 무호출 평가는 응답 형식만 검사한다. 조회 10건 중 5건에서 모델이 불필요하게 배출을 요청했다. Python이 요청별 배출 허용 여부를 검사하므로 조회와 배출을 별도로 실행한다. 실제 장치의 성공률은 별도 기록한다.
+
+## 7. 성능 측정
+
+Jetson의 별도 터미널에서 `tegrastats --interval 1000 | tee performance.log`를 시작하고 시연 후 Ctrl+C로 종료한다. 같은 시간대의 demo.jsonl과 대조한다. 로그에는 사용자 입력이 들어가므로 공개 전에 검토한다.
+
+실제 서비스는 OpenCV DNN을 사용한다. 아래는 TensorRT가 설치된 Jetson에서 추가 비교할 때의 예시다. 실제 엔진 빌드와 정밀도별 측정은 미완료다.
+
+```bash
+cd ~/iot
+bash tools/bench_trt.sh
+# 대표 사진으로 보정한 INT8 캐시가 있을 때만 추가 비교
+# bash tools/bench_trt.sh /path/to/calibration.cache
+```
+
+각 로그의 Latency와 GPU Compute Time을 확인한다. 전력 모드와 클럭, 입력 크기와 배치를 고정하고 엔진별 실제 계층 정밀도와 별도 정확도를 확인한다. 지원하지 않는 옵션이나 장치에서는 결과를 추정하지 않는다. 엔진 실행 시간은 카메라와 서보를 포함한 전체 시간과 구분한다.
+
+## 8. 확인된 역할
+
+- 김은수는 대화 400건 검수, Qwen 미세조정·평가와 저장소 정리를 맡았다.
+- 이수아는 하드웨어 조립·배선, 센서 보정, Arduino와 Jetson 연동, 사진 수집·재학습 및 실물 시험을 맡았다.

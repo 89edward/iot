@@ -1,0 +1,33 @@
+{
+ "labels": [
+  "can",
+  "paper",
+  "pet"
+ ],
+ "train_n": 2745,
+ "train_own_n": 509,
+ "test_n": 117,
+ "acc_before": 0.7179,
+ "before_is_old_model": true,
+ "acc_after": 0.9573,
+ "confusion": [
+  [
+   34,
+   0,
+   0
+  ],
+  [
+   2,
+   35,
+   3
+  ],
+  [
+   0,
+   0,
+   43
+  ]
+ ],
+ "confident_correct": 0.8205,
+ "confident_wrong": 0.0,
+ "other_uncertain_rate": 0.6199
+}

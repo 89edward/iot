@@ -5,3 +5,6 @@ demo.jsonl
 llama-b6500/
 trained/
 .ipynb_checkpoints/
+
+bench-*/
+SmartSort_Can/empty_ref/
