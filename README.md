@@ -2,9 +2,9 @@
 
 Jetson Orin Nano에서 Qwen이 한국어 요청과 MobileNetV3-Small의 분류 점수를 읽고 Arduino의 미끄럼틀과 게이트를 제어한다.
 
-[초기 시제품 시연 영상 MP4](docs/SmartSort_Demo.mp4) · 캔 배출, 보류함 전환, 각도 조정 중 경로 이탈. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
+[최종 시연 영상 MP4 · 1분 17초](docs/SmartSort_Demo.mp4) · 접근 감지, 대시보드, 캔·종이 배출, 보류함 전환, 만수 차단. [실물 시험 요약](docs/field.md) · [실행 순서](#start) · [Qwen 학습](colab/SmartSort_Qwen320.ipynb)
 
-**12월 14일** · 사진 분류 138/141 (97.9%) · 시험표 26/27 (96.3%) · 별도 투입 집계 24회 자동, 13회 보류. 영상은 각도 재보정 전 기록이다.
+**12월 14일** · 사진 분류 138/141 (97.9%) · 시험표 26/27 (96.3%) · 별도 투입 집계 24회 자동, 13회 보류. 제출 영상은 한 편으로 편집한 1920×1080 HEVC 파일이다.
 
 [3D 출력물과 조립 변경 사항](SmartSort_STL/README.md) · [최초 설계 8개](SmartSort_STL/original) · [수정 부품 3개](SmartSort_STL/modified)
 
