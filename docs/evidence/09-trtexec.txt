@@ -1,0 +1,13 @@
+# 재학습 sort.onnx, Jetson Orin Nano, TensorRT v10.3 (12/14 15:57~15:59)
+
+[FP16] trtexec --onnx=~/SmartSort_Can/sort.onnx --fp16
+Throughput: 1119.94 qps
+Latency: min = 0.918701 ms, max = 1.22168 ms, mean = 0.939513 ms, median = 0.939346 ms
+GPU Compute Time: mean = 0.88898 ms
+&&&& PASSED
+
+[FP32] trtexec --onnx=~/SmartSort_Can/sort.onnx
+Throughput: 903.679 qps
+Latency: min = 1.14124 ms, max = 1.37524 ms, mean = 1.15847 ms, median = 1.15839 ms
+GPU Compute Time: mean = 1.10265 ms
+&&&& PASSED

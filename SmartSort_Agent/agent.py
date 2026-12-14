@@ -12,7 +12,10 @@ def now():
     return datetime.datetime.now().isoformat(timespec="milliseconds")
 
 def classify(camera,frame=None):
-    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"SmartSort_Can"))
+    for d in (Path(__file__).resolve().parents[1]/"SmartSort_Can", Path.home()/"SmartSort_Can"):   # GitHub 구조 / 젯슨 구조 둘 다
+        if (d/"predict.py").exists() and (d/"sort.onnx").exists():
+            if str(d) not in sys.path: sys.path.insert(0,str(d))
+            break
     from predict import classify as predict, MODEL, cv2
     if not hasattr(classify,"net"):
         classify.net=cv2.dnn.readNetFromONNX(str(MODEL))
@@ -84,6 +87,8 @@ class Turn:
         self.fresh=None
         self.cam_ok=False
         self.outcome=None          # 실제 결과 (Qwen 답과 별도로 정확히 출력)
+        self.done_bin=None         # 실제로 배출된 통 (can/paper/pet/manual)
+        self.query_only=False      # 종류만 확인 요청이라 배출을 막았는지
         self.started=time.monotonic()
         self.session=uuid.uuid4().hex[:12]
     def log(self,event,data):
@@ -163,13 +168,23 @@ class Turn:
                     except (OSError,TimeoutError) as e:
                         manual="unknown:"+str(e)
                 self.log("manual_bin",{"result":manual})
-                self.outcome="확인함 모의 동작" if manual=="simulated" else "확인함 서보 동작 완료" if manual=="done" else "애매함 - 확인함 통 배출 실패("+str(manual)+")"
+                if manual=="done": self.done_bin="manual"
+                if manual=="fault:FULL":
+                    lcd(self.board,"CHECK BIN FULL","Please empty it")
+                    try: self.board.command("ALERT bin_full manual")
+                    except Exception: pass
+                    self.log("bin_full",{"bin":"manual"})
+                    print("※ 보류함이 90% 이상 차서 배출하지 않았어요. 사람이 분류해서 비운 뒤 다시 시도하세요.")
+                elif manual=="fault:SENSOR_FAULT":
+                    lcd(self.board,"SENSOR ERROR","Check bin")
+                self.outcome="확인함 모의 동작" if manual=="simulated" else "확인함 서보 동작 완료" if manual=="done" else "보류함이 가득 차서 배출 안 함" if manual=="fault:FULL" else "보류함 채움량 측정 실패로 배출 보류" if manual=="fault:SENSOR_FAULT" else "애매함 - 확인함 통 배출 실패("+str(manual)+")"
             if not self.board:return {"status":"simulated"}
             if args['reason']=="sensor_fault": lcd(self.board,"SENSOR ERROR","Call staff")
             elif manual is None: lcd(self.board,"NOT SURE","Please check")
             token,ack=self.board.command("ALERT")
             return {"command_id":token,"status":"done" if ack==["DONE"] else "fault"}
         if not self.opts.allow_dispense or not self.detected or not self.frame:
+            if not self.opts.allow_dispense: self.query_only=True
             return {"status":"rejected","reason":"dispensing not enabled or missing observation"}
         frame,at=self.frame
         values=sorted(frame['scores'].values(),reverse=True)
@@ -188,7 +203,13 @@ class Turn:
             self.outcome="채움량 측정 실패로 배출 보류"
             lcd(self.board,"SENSOR ERROR","Check bin")
         elif ack==["DONE"]:
-            lcd(self.board,"-> "+args['bin'].upper()+" BIN","Thank you!")
+            if args['bin']=="pet":         # 라벨 유무는 감지하지 않음: 페트로 배출될 때마다 안내
+                lcd(self.board,"-> PET BIN","Remove label/cap")
+                print("※ 페트병은 라벨과 뚜껑을 떼서 버려 주세요.")
+                self.log("guide",{"bin":"pet","text":"라벨·뚜껑 제거 안내"})
+            else:
+                lcd(self.board,"-> "+args['bin'].upper()+" BIN","Thank you!")
+            self.done_bin=args['bin']
             self.outcome=f"{args['bin']} 통 서보 동작 완료 ({args['bin']} {frame['scores'][args['bin']]:.2f})"
         elif ack==["FULL"]:
             self.outcome=f"{args['bin']} 통이 가득 차서 배출 안 함"
@@ -207,6 +228,31 @@ def local_model(messages,final_only=False):
     with urllib.request.urlopen(req,timeout=240) as response:
         return json.load(response)["choices"][0]["message"]
 
+try:                                   # 대시보드(dashboard.py)용 상태 기록. 실패해도 동작에는 영향 없음
+    import live_state; live_state.install(sys.modules[__name__])
+    live_state.put(log=str(Path("demo.jsonl").resolve()))
+except Exception as e:
+    print("대시보드 기록 꺼짐:", e)
+
+KO={"can":"캔","paper":"종이","pet":"페트"}
+def check_reply(turn,text):
+    """Qwen 마지막 답 검사: 한자 등 이상한 글자, 실제로 넣은 통과 다른 품목을 말하면 실행 결과로 만든 문장을 돌려줌 (정상이면 None)"""
+    bad=any('\u4e00'<=ch<='\u9fff' or '\u3040'<=ch<='\u30ff' for ch in text) or not text.strip()
+    b=turn.done_bin
+    if b in KO:
+        others=[w for k,w in KO.items() if k!=b and w in text]
+        if others and KO[b] not in text: bad=True
+    if turn.query_only and turn.frame and b is None:       # 종류만 확인: 품목을 말하지 않거나 고장 탓으로 말하면 교체
+        lab=turn.frame[0]["label"]; sc=turn.frame[0]["scores"][lab]
+        if KO[lab] not in text or "아두이노" in text or "응답이 없" in text:
+            return f"{KO[lab]}(으)로 분류돼요 ({sc:.2f}). 요청대로 배출은 하지 않았어요."
+    if not bad: return None
+    if b in KO:
+        msg=f"{KO[b]}로 분류해 {KO[b]} 통에 넣었어요."
+        return msg+(" 페트병은 라벨과 뚜껑을 떼 주세요." if b=="pet" else "")
+    if b=="manual": return "판단이 불확실해 보류함에 넣었어요. 사람이 확인해 분류할게요."
+    return turn.outcome or "처리 결과를 확인하지 못했어요. 직원에게 알려 주세요."
+
 def interact(turn,request):
     history=[{"role":"system","content":SYSTEM},{"role":"user","content":request}]
     turn.log("request",request)
@@ -215,7 +261,14 @@ def interact(turn,request):
         turn.log("assistant",answer)
         calls=answer.get("tool_calls") or []
         if not calls:
-            print("Qwen:",answer.get("content") or "(빈 응답)")
+            text=answer.get("content") or ""
+            fixed=check_reply(turn,text)
+            if fixed:
+                print("Qwen(원문):",text or "(빈 응답)")
+                print("안내:",fixed,"  ← Qwen 답이 실제 결과와 달라 실행 결과로 바꿈")
+                turn.log("reply_fixed",{"qwen":text,"shown":fixed})
+            else:
+                print("Qwen:",text or "(빈 응답)")
             if turn.frame and not turn.outcome:
                 fr=turn.frame[0]; turn.outcome=f"분류 결과 {fr['label']} ({fr['scores'][fr['label']]:.2f}), 배출 안 함"
             elif turn.intake_checked and not turn.detected and not turn.outcome:

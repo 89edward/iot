@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380">
+<rect x="0" y="0" width="1800" height="1380" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="60" y="80" font-family="Noto Sans CJK KR, sans-serif" font-size="44" font-weight="700" fill="#10223a" text-anchor="start">SmartSort 최종 결선도</text>
+<text x="60" y="118" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="400" fill="#4a5a70" text-anchor="start">2026-12-14 실제 배선 · TowerController_v3 (보류함 초음파 포함) 기준</text>
+<rect x="1330" y="48" width="410" height="56" rx="28" fill="#fff4e8" stroke="#ff7a1a" stroke-width="2"/>
+<text x="1535" y="84" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#a04a00" text-anchor="middle">전원은 USB 5V 하나 (외부 어댑터 없음)</text>
+<rect x="500" y="130" width="200" height="1170" rx="14" fill="#0f7c8c" stroke="#0b5d68" stroke-width="3"/>
+<text x="590" y="158" font-family="Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Arduino Uno</text>
+<polyline points="1420,160 1420,1250" fill="none" stroke="#e04040" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1460,160 1460,1270" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1420" y="148" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#e04040" text-anchor="middle">+5V</text>
+<text x="1460" y="148" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#222" text-anchor="middle">GND</text>
+<text x="1440.0" y="1302" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="400" fill="#4a5a70" text-anchor="middle">빵판 전원 레일</text>
+<rect x="930" y="170" width="380" height="84" rx="10" fill="#f5f9fc" stroke="#1d4fbf" stroke-width="3"/>
+<rect x="930" y="170" width="12" height="84" rx="4" fill="#1d4fbf" stroke="none" stroke-width="2"/>
+<text x="958" y="198" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">SG90 미끄럼틀</text>
+<text x="958" y="218" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">yaw · 캔 20° 종이 60° 페트 105° 보류함 150°</text>
+<polyline points="700,236 930,236" fill="none" stroke="#e0a400" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="236" r="6" fill="#fff"/>
+<circle cx="700" cy="236" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="242" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D9</text>
+<rect x="926" y="224" width="60" height="24" rx="6" fill="#fff" stroke="#e0a400" stroke-width="2"/>
+<text x="956" y="241" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#e0a400" text-anchor="middle">SIG</text>
+<polyline points="1310,194 1420,194" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="194" r="5" fill="#e04040"/>
+<polyline points="1310,234 1460,234" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="234" r="5" fill="#222"/>
+<text x="1300" y="199" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="239" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="270" width="380" height="84" rx="10" fill="#f5f9fc" stroke="#1d4fbf" stroke-width="3"/>
+<rect x="930" y="270" width="12" height="84" rx="4" fill="#1d4fbf" stroke="none" stroke-width="2"/>
+<text x="958" y="298" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">SG90 게이트</text>
+<text x="958" y="318" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">닫힘 90° · 열림 180°</text>
+<polyline points="700,336 930,336" fill="none" stroke="#e0a400" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="336" r="6" fill="#fff"/>
+<circle cx="700" cy="336" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="342" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D10</text>
+<rect x="926" y="324" width="60" height="24" rx="6" fill="#fff" stroke="#e0a400" stroke-width="2"/>
+<text x="956" y="341" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#e0a400" text-anchor="middle">SIG</text>
+<polyline points="1310,294 1420,294" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="294" r="5" fill="#e04040"/>
+<polyline points="1310,334 1460,334" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="334" r="5" fill="#222"/>
+<text x="1300" y="299" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="339" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="370" width="380" height="84" rx="10" fill="#f5f9fc" stroke="#1f6b3a" stroke-width="3"/>
+<rect x="930" y="370" width="12" height="84" rx="4" fill="#1f6b3a" stroke="none" stroke-width="2"/>
+<text x="958" y="398" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">적외선 장애물 센서</text>
+<text x="958" y="418" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">투입 감지 (감지 시 LOW)</text>
+<polyline points="700,436 930,436" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="436" r="6" fill="#fff"/>
+<circle cx="700" cy="436" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="442" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D8</text>
+<rect x="926" y="424" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="441" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">OUT</text>
+<polyline points="1310,394 1420,394" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="394" r="5" fill="#e04040"/>
+<polyline points="1310,434 1460,434" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="434" r="5" fill="#222"/>
+<text x="1300" y="399" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="439" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="470" width="380" height="84" rx="10" fill="#f5f9fc" stroke="#2e7d32" stroke-width="3"/>
+<rect x="930" y="470" width="12" height="84" rx="4" fill="#2e7d32" stroke="none" stroke-width="2"/>
+<text x="958" y="498" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">PIR HC-SR501</text>
+<text x="958" y="518" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">사람 접근 → LCD 켜기/끄기</text>
+<polyline points="700,536 930,536" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="536" r="6" fill="#fff"/>
+<circle cx="700" cy="536" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="542" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D2</text>
+<rect x="926" y="524" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="541" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">OUT</text>
+<polyline points="1310,494 1420,494" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="494" r="5" fill="#e04040"/>
+<polyline points="1310,534 1460,534" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="534" r="5" fill="#222"/>
+<text x="1300" y="499" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="539" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="570" width="380" height="112" rx="10" fill="#f5f9fc" stroke="#1f6fb5" stroke-width="3"/>
+<rect x="930" y="570" width="12" height="112" rx="4" fill="#1f6fb5" stroke="none" stroke-width="2"/>
+<text x="958" y="598" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">HC-SR04 · 캔 통</text>
+<text x="958" y="618" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">빈 28.1 cm / 가득 7.9 cm</text>
+<polyline points="700,636 930,636" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="636" r="6" fill="#fff"/>
+<circle cx="700" cy="636" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="642" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D4</text>
+<rect x="926" y="624" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="641" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">TRIG</text>
+<polyline points="700,670 930,670" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="670" r="6" fill="#fff"/>
+<circle cx="700" cy="670" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="676" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D5</text>
+<rect x="926" y="658" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="675" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">ECHO</text>
+<polyline points="1310,594 1420,594" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="594" r="5" fill="#e04040"/>
+<polyline points="1310,662 1460,662" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="662" r="5" fill="#222"/>
+<text x="1300" y="599" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="667" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="698" width="380" height="112" rx="10" fill="#f5f9fc" stroke="#1f6fb5" stroke-width="3"/>
+<rect x="930" y="698" width="12" height="112" rx="4" fill="#1f6fb5" stroke="none" stroke-width="2"/>
+<text x="958" y="726" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">HC-SR04 · 종이 통</text>
+<text x="958" y="746" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">빈 28.0 cm / 가득 6.7 cm</text>
+<polyline points="700,764 930,764" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="764" r="6" fill="#fff"/>
+<circle cx="700" cy="764" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="770" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D6</text>
+<rect x="926" y="752" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="769" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">TRIG</text>
+<polyline points="700,798 930,798" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="798" r="6" fill="#fff"/>
+<circle cx="700" cy="798" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="804" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D7</text>
+<rect x="926" y="786" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="803" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">ECHO</text>
+<polyline points="1310,722 1420,722" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="722" r="5" fill="#e04040"/>
+<polyline points="1310,790 1460,790" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="790" r="5" fill="#222"/>
+<text x="1300" y="727" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="795" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="826" width="380" height="112" rx="10" fill="#f5f9fc" stroke="#1f6fb5" stroke-width="3"/>
+<rect x="930" y="826" width="12" height="112" rx="4" fill="#1f6fb5" stroke="none" stroke-width="2"/>
+<text x="958" y="854" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">HC-SR04 · 페트 통</text>
+<text x="958" y="874" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">빈 28.2 cm / 가득 12.2 cm</text>
+<polyline points="700,892 930,892" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="892" r="6" fill="#fff"/>
+<circle cx="700" cy="892" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="898" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D11</text>
+<rect x="926" y="880" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="897" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">TRIG</text>
+<polyline points="700,926 930,926" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="926" r="6" fill="#fff"/>
+<circle cx="700" cy="926" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="932" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D12</text>
+<rect x="926" y="914" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="931" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">ECHO</text>
+<polyline points="1310,850 1420,850" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="850" r="5" fill="#e04040"/>
+<polyline points="1310,918 1460,918" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="918" r="5" fill="#222"/>
+<text x="1300" y="855" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="923" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="954" width="380" height="112" rx="10" fill="#f5f9fc" stroke="#c2410c" stroke-width="3"/>
+<rect x="930" y="954" width="12" height="112" rx="4" fill="#c2410c" stroke="none" stroke-width="2"/>
+<text x="958" y="982" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">HC-SR04 · 보류함</text>
+<text x="958" y="1002" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">빈 26.3 cm / 가득 4.7 cm  (12/14 추가)</text>
+<polyline points="700,1020 930,1020" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="1020" r="6" fill="#fff"/>
+<circle cx="700" cy="1020" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="1026" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D13</text>
+<rect x="926" y="1008" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="1025" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">TRIG</text>
+<polyline points="700,1054 930,1054" fill="none" stroke="#2f7fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="1054" r="6" fill="#fff"/>
+<circle cx="700" cy="1054" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="1060" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">D3</text>
+<rect x="926" y="1042" width="60" height="24" rx="6" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+<text x="956" y="1059" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#2f7fd1" text-anchor="middle">ECHO</text>
+<polyline points="1310,978 1420,978" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="978" r="5" fill="#e04040"/>
+<polyline points="1310,1046 1460,1046" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="1046" r="5" fill="#222"/>
+<text x="1300" y="983" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="1051" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<rect x="930" y="1082" width="380" height="112" rx="10" fill="#f5f9fc" stroke="#14532d" stroke-width="3"/>
+<rect x="930" y="1082" width="12" height="112" rx="4" fill="#14532d" stroke="none" stroke-width="2"/>
+<text x="958" y="1110" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#10223a" text-anchor="start">LCD 1602 I2C (0x27)</text>
+<text x="958" y="1130" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#4a5a70" text-anchor="start">안내 · 결과 · BIN FULL · 페트 라벨 안내</text>
+<polyline points="700,1148 930,1148" fill="none" stroke="#8a4fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="1148" r="6" fill="#fff"/>
+<circle cx="700" cy="1148" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="1154" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">A4</text>
+<rect x="926" y="1136" width="60" height="24" rx="6" fill="#fff" stroke="#8a4fd1" stroke-width="2"/>
+<text x="956" y="1153" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#8a4fd1" text-anchor="middle">SDA</text>
+<polyline points="700,1182 930,1182" fill="none" stroke="#8a4fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="1182" r="6" fill="#fff"/>
+<circle cx="700" cy="1182" r="6" fill="none" stroke="#10223a" stroke-width="2"/>
+<text x="686" y="1188" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">A5</text>
+<rect x="926" y="1170" width="60" height="24" rx="6" fill="#fff" stroke="#8a4fd1" stroke-width="2"/>
+<text x="956" y="1187" font-family="Noto Sans Mono CJK KR, monospace" font-size="13" font-weight="700" fill="#8a4fd1" text-anchor="middle">SCL</text>
+<polyline points="1310,1106 1420,1106" fill="none" stroke="#e04040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1420" cy="1106" r="5" fill="#e04040"/>
+<polyline points="1310,1174 1460,1174" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1460" cy="1174" r="5" fill="#222"/>
+<text x="1300" y="1111" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#e04040" text-anchor="end">VCC</text>
+<text x="1300" y="1179" font-family="Noto Sans Mono CJK KR, monospace" font-size="12" font-weight="700" fill="#222" text-anchor="end">GND</text>
+<circle cx="700" cy="1230" r="6" fill="#fff"/>
+<text x="686" y="1236" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">5V</text>
+<circle cx="700" cy="1270" r="6" fill="#fff"/>
+<text x="686" y="1276" font-family="Noto Sans Mono CJK KR, monospace" font-size="18" font-weight="700" fill="#fff" text-anchor="end">GND</text>
+<polyline points="700,1230 1420,1230 1420,1250" fill="none" stroke="#e04040" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="700,1270 1460,1270" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1050" y="1222" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#e04040" text-anchor="start">아두이노 5V → + 레일 (서보 포함 모든 모듈)</text>
+<text x="1050" y="1262" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#222" text-anchor="start">아두이노 GND → − 레일 (공통 GND)</text>
+<rect x="930" y="1310" width="550" height="60" rx="10" fill="#f6f6f6" stroke="#b0b8c2" stroke-width="2"/>
+<text x="950" y="1346" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#5b6675" text-anchor="start">WS2812B LED 스틱: 미장착 (납땜 안 함, 데이터 A0 예정 · 펌웨어 코드만 있음)</text>
+<rect x="60" y="300" width="300" height="150" rx="14" fill="#2a2a2a" stroke="none" stroke-width="2"/>
+<text x="210" y="352" font-family="Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Jetson Orin Nano</text>
+<text x="210" y="382" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="400" fill="#ddd" text-anchor="middle">Qwen GGUF (Docker GPU)</text>
+<text x="210" y="404" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="400" fill="#ddd" text-anchor="middle">MobileNetV3 분류 · agent / kiosk</text>
+<text x="210" y="426" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="400" fill="#ddd" text-anchor="middle">대시보드 :8002 (오프라인)</text>
+<rect x="100" y="600" width="220" height="90" rx="14" fill="#1a1a1a" stroke="none" stroke-width="2"/>
+<text x="210" y="640" font-family="Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">C270 웹캠</text>
+<text x="210" y="666" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#ccc" text-anchor="middle">깔때기 위 · 분류 + 빈 깔때기 확인</text>
+<polyline points="210,450 210,600" fill="none" stroke="#7a8796" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="225" y="530" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#7a8796" text-anchor="start">USB</text>
+<polyline points="360,360 500,360" fill="none" stroke="#7a8796" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="365" y="340" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#7a8796" text-anchor="start">USB 시리얼 · 전원</text>
+<rect x="474" y="342" width="30" height="36" rx="4" fill="#bbb" stroke="#888" stroke-width="2"/>
+<polyline points="60,820 106,820" fill="none" stroke="#e04040" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="826" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">+5V (USB, 아두이노 5V)</text>
+<polyline points="60,854 106,854" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="860" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">GND 공통</text>
+<polyline points="60,888 106,888" fill="none" stroke="#e0a400" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="894" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">서보 신호</text>
+<polyline points="60,922 106,922" fill="none" stroke="#2f7fd1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="928" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">센서 신호</text>
+<polyline points="60,956 106,956" fill="none" stroke="#8a4fd1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="962" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">I2C (LCD)</text>
+<polyline points="60,990 106,990" fill="none" stroke="#7a8796" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="996" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="400" fill="#10223a" text-anchor="start">USB (젯슨)</text>
+<text x="60" y="1060" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">서보는 동작할 때만 전원을 받고(attach)</text>
+<text x="60" y="1084" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">끝나면 쉬게(detach) 해서 USB 전원 리셋과</text>
+<text x="60" y="1108" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">PIR 오작동을 줄였다.</text>
+<text x="60" y="1132" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start"></text>
+<text x="60" y="1156" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">D0·D1은 젯슨 통신용이라 비워 둠.</text>
+<text x="60" y="1180" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">남은 디지털 핀이 없어 보류함 초음파에</text>
+<text x="60" y="1204" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#4a5a70" text-anchor="start">D13·D3을 사용했다.</text>
+</svg>

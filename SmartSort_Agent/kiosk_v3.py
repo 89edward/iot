@@ -31,8 +31,10 @@ def cmd(c):
 def show_bins():
     r = cmd("BINS")
     if r[0] == "BINS" and len(r) == 4:
-        lcd(board, f"C{r[1]}% P{r[2]}% T{r[3]}%", "Next item please")
-        print("채움량 can/paper/pet:", r[1:])
+        m = cmd("BINM")
+        mp = m[1] if m[0] == "BINM" and len(m) >= 2 else "?"
+        lcd(board, f"C{r[1]} P{r[2]} T{r[3]} M{mp}", "Next item please")
+        print("채움량 can/paper/pet/보류함:", r[1:], mp)
 
 def camera_item():
     """적외선이 놓쳐도 카메라로 물건 확인 (빈 깔때기 기준 사진과 비교)"""
@@ -86,15 +88,29 @@ try:
             except Exception as e:
                 print("에이전트 오류:", e)
                 lcd(board, "ERROR", "Try again")
-            time.sleep(2)
+            time.sleep(4)                          # 결과 안내(페트 라벨 등)를 읽을 시간
             show_bins()
-            while True:  # 물체가 남아 있을 때 같은 요청을 반복하지 않음
+            if a.no_dispense: lcd(board, "TAKE ITEM OUT", "Then next one")
+            last_seen = time.time()
+            while True:  # 물체가 남아 있을 때 같은 요청을 반복하지 않음 (기다리는 동안에도 PIR로 LCD 켜고 끄기)
+                st = cmd("STATUS")
+                if len(st) >= 2 and st[1] == "1" and (awake or time.time() - slept_at > BLANK_S):
+                    last_seen = time.time()
+                    if not awake:
+                        cmd("WAKE 1"); awake = True
+                        lcd(board, "TAKE ITEM OUT", "Then next one")
+                        print("사람 감지 -> 깨어남 (물건이 아직 깔때기에 있음)")
+                elif awake and time.time() - last_seen > a.idle:
+                    cmd("WAKE 0"); awake = False; slept_at = time.time()
+                    print("사람 없음 -> 대기 (물건이 아직 깔때기에 있음)")
                 if cmd("READ")[0] == "EMPTY":
                     try:
-                        if empty_check.judge(empty_check.grab(a.camera,warm=6))[0] is False: break
+                        if empty_check.judge(empty_check.grab(a.camera,warm=6))[0] is not True: break   # 비었거나 애매하면 적외선(EMPTY)을 따름
                     except Exception as exc:
-                        print("camera:",exc)
+                        print("camera:",exc); break
                 time.sleep(0.5)
+            print("깔때기 비었음 -> 다음 물건 기다림")
+            if awake: lcd(board, "SMARTSORT READY", "Put trash in")
             last_cam = time.time()
         time.sleep(0.3)
 except KeyboardInterrupt:

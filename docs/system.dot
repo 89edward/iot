@@ -9,7 +9,7 @@ ec [label="빈 상태 판단"]
 req [label="한국어 요청"]
 q [label="Jetson Qwen\n함수 선택",fillcolor="#1d496e",fontcolor=white]
 gate [label="Python\n배출 권한 검사"]
-bins [label="초음파 3개"]
+bins [label="초음파 4개\n보류함 포함"]
 uno [label="Arduino\n채움량 검사"]
 out [label="서보 2개\nLCD 안내"]
 cam->net->q;cam->ec;ir->ec->q;req->q; q->gate->uno->out;bins->uno

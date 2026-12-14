@@ -6,7 +6,7 @@ import agent, empty_check
 from pathlib import Path
 from hashlib import sha256
 path=Path(__file__).resolve().parents[1]/"SmartSort_Can"/"sort.onnx"
-assert sha256(path.read_bytes()).hexdigest()=="dd0f0575e17f270bcaad0f3531a89d272be013c9faf42d25b289d3f33a3091f9"
+assert sha256(path.read_bytes()).hexdigest()=="2927dc1fa8621430fbb389adce6fb11193418acbb7a03c03495c3831bc6cd4e9"
 frame=np.zeros((480,640,3),dtype=np.uint8)
 for image in [frame,np.random.default_rng(42).integers(0,256,frame.shape,dtype=np.uint8)]:
     p=agent.classify(0,image)
